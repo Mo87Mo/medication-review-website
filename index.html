@@ -2,9 +2,25 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Medication Review – Home Medicines Review Service</title>
+  <title>Home Medicines Review (HMR) Australia | Medication Review</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Medication Review provides professional Home Medicines Review services in Australia – because each pill should have a purpose." />
+  <meta name="description" content="Medication Review Australia provides GP-referred Home Medicines Reviews (HMR) by accredited pharmacists, in the patient's home. We reconcile medicines, check for risks and interactions, and report back to the GP." />
+  <link rel="canonical" href="https://www.mymedicationreview.com.au/" />
+  <meta name="theme-color" content="#214d72" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Medication Review Australia" />
+  <meta property="og:title" content="Home Medicines Review (HMR) Australia | Medication Review" />
+  <meta property="og:description" content="GP-referred Home Medicines Reviews by accredited pharmacists, in the patient's home. We reconcile medicines, check for risks and interactions, and report back to the GP." />
+  <meta property="og:url" content="https://www.mymedicationreview.com.au/" />
+  <meta property="og:image" content="https://www.mymedicationreview.com.au/assets/logo-medication-review.png" />
+  <meta property="og:image:width" content="600" />
+  <meta property="og:image:height" content="600" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Home Medicines Review (HMR) Australia | Medication Review" />
+  <meta name="twitter:description" content="GP-referred Home Medicines Reviews by accredited pharmacists, in the patient's home. We reconcile medicines, check for risks and interactions, and report back to the GP." />
+  <meta name="twitter:image" content="https://www.mymedicationreview.com.au/assets/logo-medication-review.png" />
 
   <style>
     :root {
@@ -14,7 +30,7 @@
       --color-accent: #cdb36e;        /* gold */
       --color-bg: #f5f8fb;
       --color-text: #16324f;
-      --color-muted: #6c7a93;
+      --color-muted: #5a6a80;  /* darkened from #6c7a93: 4.34:1 -> 5.51:1 on white (WCAG AA) */
       --radius-lg: 18px;
       --radius-md: 12px;
       --shadow-soft: 0 18px 40px rgba(15, 49, 80, 0.12);
@@ -41,6 +57,24 @@
     img, video {
       max-width: 100%;
       display: block;
+    }
+
+    /* Skip link for keyboard users */
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -4rem;
+      z-index: 100;
+      background: var(--color-primary-dark);
+      color: #ffffff;
+      padding: 0.6rem 1rem;
+      border-radius: 0 0 10px 10px;
+      font-weight: 600;
+      transition: top 0.15s ease;
+    }
+
+    .skip-link:focus {
+      top: 0;
     }
 
     a {
@@ -1048,8 +1082,12 @@
         display: flex;
       }
 
+      /* Keep a visible Book/Refer action on mobile */
       .nav-cta {
-        display: none;
+        display: inline-flex;
+        margin-left: auto;
+        padding: 0.5rem 0.95rem;
+        font-size: 0.88rem;
       }
 
       .footer-columns {
@@ -1079,9 +1117,121 @@
       }
     }
   </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalBusiness",
+  "name": "Medication Review Australia",
+  "alternateName": "Medication Review",
+  "description": "GP-referred Home Medicines Reviews (HMR) by accredited pharmacists, in the patient's home. We reconcile medicines, check for risks and interactions, simplify regimens, and provide a clear, practical action plan report back to the GP.",
+  "url": "https://www.mymedicationreview.com.au/",
+  "telephone": "+61-3-4250-9553",
+  "faxNumber": "03 9022 7830",
+  "email": "hmr@mymedicationreview.com.au",
+  "identifier": {
+    "@type": "PropertyValue",
+    "name": "ABN",
+    "value": "428 204 018 61"
+  },
+  "areaServed": {
+    "@type": "Country",
+    "name": "Australia"
+  },
+  "slogan": "Because each pill should have a purpose."
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a Home Medicines Review (HMR)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A Home Medicines Review is a structured, GP-initiated service where an accredited pharmacist reviews a patient’s medicines at home, then provides a written report and recommendations back to the GP."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Am I eligible for a Home Medicines Review?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your GP decides if a Home Medicines Review is clinically appropriate. In general, it is for people living at home who have a current Medicare or DVA card and may be at risk of medicine-related problems — for example, people taking five or more regular medicines, people who have recently been in hospital, or people who find their medicine schedule hard to manage. People living permanently in residential aged care are not eligible for this service."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who can refer a patient for a Home Medicines Review?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only a GP can write a referral for a Home Medicines Review (Medicare item 900). The GP or practice nurse sends the referral, current medication list and relevant history to Medication Review by email, fax or HealthLink (ID: medrview). Patients cannot refer themselves — ask your GP whether an HMR is right for you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens during the home visit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The accredited pharmacist visits at a time that suits the patient, family or carer, and reviews all medicines — prescribed, over-the-counter and complementary. The pharmacist talks through adherence, side effects, devices and lifestyle factors, and explains what each medicine is for in plain language. Carers are welcome to be present and ask questions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I have ready for the review?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It helps to have all of your medicines together in one place, including prescribed medicines, over-the-counter medicines, vitamins and complementary medicines, as well as an up-to-date medication list if you have one. Write down any questions you have about your medicines. A family member or carer is welcome to sit in on the visit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens after the review?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The pharmacist sends a structured written report with practical, evidence-informed recommendations securely to the referring GP, who considers the recommendations and follows up with the patient. Medication Review is available to clarify recommendations, help with patient education, and support follow-up medication reviews where required."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a cost to the patient?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The pharmacist’s review itself is generally funded for eligible patients under existing government programs. GP consultation fees are determined by each practice. Patients should confirm any potential costs with their GP clinic."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How soon after referral will the review occur?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Timeframes depend on patient availability and location, but we aim to make first contact promptly after receiving a referral and to complete the review as soon as practical for the patient and GP."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which areas do you cover?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Medication Review provides services across selected regions in Australia. Coverage depends on location and availability. Practices can contact us for current service areas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my information kept private?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your medication information is shared securely with your referring GP as part of the review, and the written report goes back to your GP for follow-up. If you have questions about how your information is handled, contact Medication Review directly and we will be happy to explain."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <div class="page">
 
     <!-- Top bar -->
@@ -1097,9 +1247,9 @@
     <!-- Header / navigation -->
     <header>
       <div class="header-inner">
-        <a href="#top" class="brand">
+        <a href="#main" class="brand">
           <div class="brand-logo">
-            <img src="assets/logo-medication-review.png" alt="Medication Review Australia logo" />
+            <img src="assets/logo-emblem.png" alt="Medication Review Australia logo" width="180" height="155" />
           </div>
           <div class="brand-text">
             <span>
@@ -1129,7 +1279,7 @@
       </div>
     </header>
 
-    <main id="top">
+    <main id="main">
 
       <!-- Hero -->
       <section class="section hero">
@@ -1183,7 +1333,7 @@
             </div>
 
             <div class="hero-photo">
-              <video autoplay muted loop playsinline aria-label="Pharmacist reviewing a patient's medicines at home">
+              <video autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.jpg" aria-label="Pharmacist reviewing a patient's medicines at home">
                 <source src="assets/Video_Modification_for_Website_Banner.mp4" type="video/mp4" />
                 Your browser does not support the video tag.
               </video>
@@ -1284,7 +1434,7 @@
           </div>
 
           <div class="section-illustration">
-            <img src="assets/gp-reviewing-report.jpg" alt="GP reviewing a Medication Review report at the clinic desk" />
+            <img src="assets/gp-reviewing-report.jpg" alt="GP reviewing a Medication Review report at the clinic desk" width="1600" height="854" loading="lazy" decoding="async" />
             <div class="section-illustration-badge">
               <strong>GP-centred workflow</strong><br />
               Less time chasing details, more time for clinical decisions.
@@ -1345,7 +1495,7 @@
               </div>
 
               <div class="section-illustration">
-                <img src="assets/pharmacist-team.jpg" alt="Group of pharmacists collaborating on home medicines reviews" />
+                <img src="assets/pharmacist-team.jpg" alt="Group of pharmacists collaborating on home medicines reviews" width="1600" height="1264" loading="lazy" decoding="async" />
                 <div class="section-illustration-badge">
                   <strong>Join our team</strong><br />
                   Collaborative, patient-centred HMR practice.
@@ -1358,7 +1508,7 @@
           <div class="pharmacist-tab-panel" data-tab-panel="overview" role="tabpanel" aria-hidden="true">
             <div class="two-col">
               <div class="section-illustration">
-                <img src="assets/pharmacist-reviewing-chart.jpg" alt="Accredited pharmacist checking organised patient medicines and a medication chart" />
+                <img src="assets/pharmacist-reviewing-chart.jpg" alt="Accredited pharmacist checking organised patient medicines and a medication chart" width="1600" height="882" loading="lazy" decoding="async" />
                 <div class="section-illustration-badge">
                   <strong>Because each pill should have a purpose.</strong><br />
                   Partnering with pharmacists to optimise every regimen.
@@ -1403,7 +1553,7 @@
       <section id="for-patients" class="section">
         <div class="section-inner two-col">
           <div class="section-illustration">
-            <img src="assets/patient-medications-organised.jpg" alt="Organised patient medicines in a weekly dose organiser on a kitchen table with a pharmacist present" />
+            <img src="assets/patient-medications-organised.jpg" alt="Organised patient medicines in a weekly dose organiser on a kitchen table with a pharmacist present" width="1600" height="678" loading="lazy" decoding="async" />
             <div class="section-illustration-badge">
               <strong>Patients &amp; carers feel supported</strong><br />
               Time to ask questions in a calm, familiar environment.
@@ -1531,7 +1681,7 @@
             </ul>
 
             <div class="hero-actions" style="margin-top:0.9rem;">
-              <a href="https://mo87mo.github.io/medication-review-website/assets/medication-review-contact.vcf" class="btn-outline" download>
+              <a href="assets/medication-review-contact.vcf" class="btn-outline" download>
                 Download vCard (add to contacts)
               </a>
             </div>
@@ -1591,11 +1741,42 @@
             </p>
           </div>
 
+
           <div class="faq-list">
             <div class="faq-item">
               <h3>What is a Home Medicines Review (HMR)?</h3>
               <p>
                 A Home Medicines Review is a structured, GP-initiated service where an accredited pharmacist reviews a patient’s medicines at home, then provides a written report and recommendations back to the GP.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h3>Am I eligible for a Home Medicines Review?</h3>
+              <p>
+                Your GP decides if a Home Medicines Review is clinically appropriate. In general, it is for people living at home who have a current Medicare or DVA card and may be at risk of medicine-related problems — for example, people taking five or more regular medicines, people who have recently been in hospital, or people who find their medicine schedule hard to manage. People living permanently in residential aged care are not eligible for this service.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h3>Who can refer a patient for a Home Medicines Review?</h3>
+              <p>
+                Only a GP can write a referral for a Home Medicines Review (Medicare item 900). The GP or practice nurse sends the referral, current medication list and relevant history to Medication Review by email, fax or HealthLink (ID: medrview). Patients cannot refer themselves — ask your GP whether an HMR is right for you.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h3>What happens during the home visit?</h3>
+              <p>
+                The accredited pharmacist visits at a time that suits the patient, family or carer, and reviews all medicines — prescribed, over-the-counter and complementary. The pharmacist talks through adherence, side effects, devices and lifestyle factors, and explains what each medicine is for in plain language. Carers are welcome to be present and ask questions.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h3>What should I have ready for the review?</h3>
+              <p>
+                It helps to have all of your medicines together in one place, including prescribed medicines, over-the-counter medicines, vitamins and complementary medicines, as well as an up-to-date medication list if you have one. Write down any questions you have about your medicines. A family member or carer is welcome to sit in on the visit.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h3>What happens after the review?</h3>
+              <p>
+                The pharmacist sends a structured written report with practical, evidence-informed recommendations securely to the referring GP, who considers the recommendations and follows up with the patient. Medication Review is available to clarify recommendations, help with patient education, and support follow-up medication reviews where required.
               </p>
             </div>
             <div class="faq-item">
@@ -1605,15 +1786,21 @@
               </p>
             </div>
             <div class="faq-item">
+              <h3>How soon after referral will the review occur?</h3>
+              <p>
+                Timeframes depend on patient availability and location, but we aim to make first contact promptly after receiving a referral and to complete the review as soon as practical for the patient and GP.
+              </p>
+            </div>
+            <div class="faq-item">
               <h3>Which areas do you cover?</h3>
               <p>
                 Medication Review provides services across selected regions in Australia. Coverage depends on location and availability. Practices can contact us for current service areas.
               </p>
             </div>
             <div class="faq-item">
-              <h3>How soon after referral will the review occur?</h3>
+              <h3>Is my information kept private?</h3>
               <p>
-                Timeframes depend on patient availability and location, but we aim to make first contact promptly after receiving a referral and to complete the review as soon as practical for the patient and GP.
+                Your medication information is shared securely with your referring GP as part of the review, and the written report goes back to your GP for follow-up. If you have questions about how your information is handled, contact Medication Review directly and we will be happy to explain.
               </p>
             </div>
           </div>
@@ -1796,7 +1983,7 @@
           });
 
           if (response.ok) {
-            feedback.textContent = "Thank you for your enquiry. We’ve received it and will back to you soon.";
+            feedback.textContent = "Thank you for your enquiry. We’ve received it and will get back to you soon.";
             enquiryForm.reset();
           } else {
             feedback.textContent = "We couldn’t send your enquiry just now. Please email hmr@mymedicationreview.com.au or try again in a moment.";
