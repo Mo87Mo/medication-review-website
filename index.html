@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Medication Review Australia provides GP-referred Home Medicines Reviews (HMR) by accredited pharmacists, in the patient's home. We reconcile medicines, check for risks and interactions, and report back to the GP." />
   <link rel="canonical" href="https://www.mymedicationreview.com.au/" />
-  <meta name="theme-color" content="#214d72" />
+  <meta name="theme-color" content="#16324f" />
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <meta property="og:type" content="website" />
@@ -24,1097 +24,331 @@
 
   <style>
     :root {
-      --color-primary: #2f6fa3;       /* deep blue */
-      --color-primary-dark: #214d72;
-      --color-secondary: #6fa043;     /* green */
-      --color-accent: #cdb36e;        /* gold */
-      --color-bg: #f5f8fb;
-      --color-text: #16324f;
-      --color-muted: #5a6a80;  /* darkened from #6c7a93: 4.34:1 -> 5.51:1 on white (WCAG AA) */
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --shadow-soft: 0 18px 40px rgba(15, 49, 80, 0.12);
-      --max-width: 1120px;
+      --navy: #16324f;
+      --navy-dark: #10273d;
+      --blue: #2f6fa3;
+      --green: #6fa043;
+      --green-dark: #5a8a34;
+      --ink: #1c2b3a;
+      --muted: #5a6a80;
+      --line: #dbe4ec;
+      --bg-alt: #f4f7fa;
+      --radius: 8px;
+      --max-width: 1140px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: radial-gradient(circle at top left, #ffffff 0, var(--color-bg) 60%, #e6eef7 100%);
-      color: var(--color-text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #ffffff;
+      color: var(--ink);
       line-height: 1.6;
+      font-size: 16px;
     }
 
-    img, video {
-      max-width: 100%;
-      display: block;
-    }
+    img, video { max-width: 100%; display: block; }
 
-    /* Skip link for keyboard users */
+    a { color: inherit; text-decoration: none; }
+
     .skip-link {
-      position: absolute;
-      left: 1rem;
-      top: -4rem;
-      z-index: 100;
-      background: var(--color-primary-dark);
-      color: #ffffff;
-      padding: 0.6rem 1rem;
-      border-radius: 0 0 10px 10px;
-      font-weight: 600;
-      transition: top 0.15s ease;
+      position: absolute; left: 1rem; top: -4rem; z-index: 100;
+      background: var(--navy-dark); color: #ffffff;
+      padding: 0.6rem 1rem; border-radius: 0 0 8px 8px; font-weight: 600;
     }
+    .skip-link:focus { top: 0; }
 
-    .skip-link:focus {
-      top: 0;
+    .wrap { max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
+
+    /* Top contact bar */
+    .topbar { background: var(--navy-dark); color: #dbe7f2; font-size: 13px; }
+    .topbar-inner {
+      max-width: var(--max-width); margin: 0 auto; padding: 7px 24px;
+      display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
     }
+    .topbar-inner a { color: #ffffff; }
+    .topbar-inner strong { color: #ffffff; font-weight: 600; }
 
-    a {
-      color: inherit;
-      text-decoration: none;
+    /* Header */
+    header.site-header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; z-index: 20;
     }
-
-    .page {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Top bar */
-
-    .top-bar {
-      background: var(--color-primary-dark);
-      color: #f5f7fb;
-      font-size: 0.9rem;
-    }
-
-    .top-bar-inner {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 0.36rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      gap: 1.5rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .top-bar-inner span {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      opacity: 0.9;
-    }
-
-    /* Header / nav */
-
-    header {
-      background: rgba(255, 255, 255, 0.98);
-      backdrop-filter: blur(10px);
-      box-shadow: 0 1px 0 rgba(15, 49, 80, 0.05);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-
     .header-inner {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 0.9rem 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
+      max-width: var(--max-width); margin: 0 auto; padding: 12px 24px;
+      display: flex; align-items: center; gap: 28px;
     }
+    .brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .brand img { height: 64px; width: auto; display: block; }
+    .brand-text { line-height: 1.15; }
+    .brand-text .line1 { font-size: 21px; font-weight: 700; color: var(--navy); letter-spacing: 0.01em; }
+    .brand-text .line2 { font-size: 21px; font-weight: 700; letter-spacing: 0.01em; }
+    .brand-text .line2 .w-review { color: var(--green); }
+    .brand-text .line2 .w-australia { color: var(--blue); }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
-    }
-
-    /* LOGO – enlarged + brighter */
-    .brand-logo {
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      overflow: hidden;
-      background: radial-gradient(circle at 30% 30%, #ffffff 0, #f4fbff 55%, #e0f2ff 100%);
-      border: 2px solid rgba(47, 111, 163, 0.18);
-      box-shadow: 0 10px 26px rgba(15, 49, 80, 0.28);
-      flex-shrink: 0;
-    }
-
-    .brand-logo img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* BRAND NAME – larger and stronger */
-    .brand-text span:first-child {
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      font-size: 1.22rem;
-      text-transform: uppercase;
-      line-height: 1.1;
-    }
-
-    .brand-word-blue {
-      color: var(--color-primary-dark);
-    }
-
-    .brand-word-green {
-      color: var(--color-secondary);
-    }
-
-    .brand-text span:last-child {
-      font-size: 0.9rem;
-      color: var(--color-primary-dark);
-      opacity: 0.8;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-      position: relative;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 1.4rem;
-      font-size: 0.96rem;
-    }
-
+    nav.primary { margin-left: auto; }
+    .nav-links { display: flex; align-items: center; gap: 26px; list-style: none; }
     .nav-links a {
-      position: relative;
-      padding-bottom: 0.2rem;
+      font-size: 15px; color: var(--navy); padding: 4px 0;
+      border-bottom: 2px solid transparent;
     }
+    .nav-links a:hover, .nav-links a:focus-visible { border-bottom-color: var(--green); }
+    .nav-links a.active { border-bottom-color: var(--green); }
 
-    .nav-links a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--color-secondary), var(--color-primary));
-      transition: width 0.18s ease-out;
+    .btn {
+      display: inline-block; padding: 11px 20px; border-radius: 6px;
+      font-weight: 600; font-size: 15px; line-height: 1.3; cursor: pointer;
+      border: 1px solid transparent; text-align: center;
     }
-
-    .nav-links a:hover::after,
-    .nav-links a:focus-visible::after {
-      width: 100%;
+    .btn-green { background: var(--green); color: #ffffff; }
+    .btn-green:hover { background: var(--green-dark); }
+    .btn-join {
+      background: var(--green); color: #ffffff; white-space: nowrap;
+      padding: 10px 18px; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase;
     }
-
-    .nav-cta {
-      padding: 0.55rem 1rem;
-      border-radius: 999px;
-      border: 0;
-      background: linear-gradient(135deg, var(--color-secondary), var(--color-primary));
-      color: #ffffff;
-      font-size: 0.93rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(13, 73, 118, 0.25);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      white-space: nowrap;
-    }
-
-    .nav-cta:hover {
-      filter: brightness(1.05);
-      transform: translateY(-1px);
-    }
-
-    .nav-cta:active {
-      transform: translateY(0);
-      box-shadow: 0 4px 12px rgba(13, 73, 118, 0.25);
-    }
+    .btn-join:hover { background: var(--green-dark); }
+    .btn-outline { background: #ffffff; border-color: var(--navy); color: var(--navy); }
+    .btn-outline:hover { background: var(--bg-alt); }
+    .btn-white { background: #ffffff; color: #4c7a2e; }
+    .btn-white:hover { background: #eef4e6; }
 
     .nav-toggle {
-      display: none;
-      flex-direction: column;
-      justify-content: center;
-      gap: 5px;
-      width: 40px;
-      height: 34px;
-      border-radius: 999px;
-      border: 1px solid rgba(22, 50, 79, 0.12);
-      background: #ffffff;
-      cursor: pointer;
-      padding: 4px 8px;
+      display: none; flex-direction: column; justify-content: center; gap: 5px;
+      width: 40px; height: 36px; border-radius: 6px;
+      border: 1px solid var(--line); background: #ffffff; cursor: pointer; padding: 4px 9px;
+    }
+    .nav-toggle span { height: 2px; width: 100%; background: var(--navy); border-radius: 2px; }
+
+    /* Hero photo */
+    .hero-photo { background: #0f2840; }
+    .hero-photo img {
+      width: 100%; height: 430px; object-fit: cover; object-position: 70% center;
     }
 
-    .nav-toggle span {
-      height: 2px;
-      width: 100%;
-      background: var(--color-primary-dark);
-      border-radius: 999px;
-      transition: transform 0.2s ease, opacity 0.2s ease;
+    /* Green banner below the hero photo (own band — never overlaps the photo or any card) */
+    .join-band { background: var(--green); color: #ffffff; }
+    .join-band-inner {
+      max-width: var(--max-width); margin: 0 auto; padding: 26px 24px;
+      display: flex; align-items: center; gap: 28px; justify-content: space-between; flex-wrap: wrap;
     }
+    .join-band h2 { font-size: 27px; line-height: 1.2; letter-spacing: 0.01em; }
+    .join-band p { font-size: 16px; opacity: 0.96; margin-top: 4px; }
 
-    .nav-toggle[aria-expanded="true"] span:nth-child(1) {
-      transform: translateY(3.5px) rotate(45deg);
-    }
-
-    .nav-toggle[aria-expanded="true"] span:nth-child(2) {
-      opacity: 0;
-    }
-
-    .nav-toggle[aria-expanded="true"] span:nth-child(3) {
-      transform: translateY(-3.5px) rotate(-45deg);
-    }
-
-    main {
-      flex: 1;
-    }
-
-    .section {
-      padding: 3.7rem 1.5rem;
-    }
-
-    .section-alt {
-      background: linear-gradient(135deg, #ffffff 0, #f0f5fb 50%, #e7f1f4 100%);
-    }
-
-    .section-inner {
-      max-width: var(--max-width);
-      margin: 0 auto;
-    }
-
-    /* Hero */
-
-    .hero {
-      padding-top: 4.3rem;
-      padding-bottom: 4.5rem;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 3rem;
-      align-items: center;
-    }
-
+    /* Sections */
+    .section { padding: 64px 0; }
+    .section.alt { background: var(--bg-alt); }
     .eyebrow {
-      text-transform: uppercase;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      color: var(--color-secondary);
-      margin-bottom: 0.7rem;
+      text-transform: uppercase; font-size: 13px; font-weight: 700;
+      letter-spacing: 0.14em; color: var(--green); margin-bottom: 10px;
     }
+    .section h2 { font-size: 28px; line-height: 1.25; color: var(--navy); margin-bottom: 10px; }
+    .section .lede { color: var(--muted); font-size: 17px; max-width: 720px; }
+    .section-head { margin-bottom: 32px; max-width: 760px; }
 
-    .hero h1 {
-      font-size: clamp(2.2rem, 3vw + 1.4rem, 3.1rem);
-      line-height: 1.15;
-      margin-bottom: 0.9rem;
-      color: var(--color-primary-dark);
+    .two-col { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: start; }
+    .two-col.flip { grid-template-columns: 1fr 1.05fr; }
+
+    /* Intro */
+    .intro h1 { font-size: 40px; line-height: 1.15; color: var(--navy); margin: 6px 0 14px; }
+    .intro .tagline-pill {
+      display: inline-block; background: #eef4e6; color: #4c7a2e;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 6px 12px; border-radius: 6px; margin-bottom: 14px;
     }
+    .intro p.lead { color: var(--muted); font-size: 17px; max-width: 560px; margin-bottom: 24px; }
+    .intro-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+    .intro-meta { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; color: var(--muted); }
+    .intro-meta strong { color: var(--navy); }
 
-    .hero-highlight {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.08rem 0.7rem;
-      border-radius: 999px;
-      background: rgba(111, 160, 67, 0.09);
-      color: var(--color-secondary);
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      font-weight: 600;
-      margin-bottom: 1.2rem;
+    .info-card {
+      background: #ffffff; border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 24px;
     }
+    .info-card h2 { font-size: 20px; color: var(--navy); margin-bottom: 6px; }
+    .info-card > p { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; margin-bottom: 20px; }
+    .stat-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 2px; }
+    .stat-value { font-weight: 700; color: var(--navy); font-size: 15px; line-height: 1.35; }
+    .video-box { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #000; }
+    .video-box video { width: 100%; height: auto; display: block; }
 
-    .hero p {
-      font-size: 1rem;
-      color: var(--color-muted);
-      max-width: 540px;
-      margin-bottom: 1.6rem;
+    /* Steps */
+    .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .step {
+      background: #ffffff; border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 20px 18px;
     }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.9rem;
-      align-items: center;
-      margin-bottom: 1.4rem;
+    .step-num {
+      width: 34px; height: 34px; border-radius: 50%; background: var(--green); color: #ffffff;
+      display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px;
+      margin-bottom: 12px;
     }
+    .step h3 { font-size: 16px; color: var(--navy); margin-bottom: 6px; }
+    .step p { font-size: 14px; color: var(--muted); }
 
-    .btn-primary {
-      padding: 0.85rem 1.5rem;
-      border-radius: 999px;
-      border: 0;
-      background: linear-gradient(135deg, var(--color-secondary), var(--color-primary));
-      color: #ffffff;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      font-size: 0.95rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      box-shadow: 0 14px 30px rgba(15, 85, 132, 0.27);
+    /* Cards */
+    .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .card {
+      background: #ffffff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px;
     }
+    .card h3 { font-size: 16px; color: var(--navy); margin-bottom: 6px; }
+    .card p { font-size: 14px; color: var(--muted); }
 
-    .btn-primary:hover {
-      filter: brightness(1.04);
-      transform: translateY(-1px);
+    /* Photos with a caption bar underneath (never overlapping the image) */
+    figure.photo { margin: 0; }
+    figure.photo img {
+      width: 100%; height: 340px; object-fit: cover; display: block;
+      border: 1px solid var(--line); border-bottom: 0; border-radius: var(--radius) var(--radius) 0 0;
     }
-
-    .btn-outline {
-      padding: 0.82rem 1.4rem;
-      border-radius: 999px;
-      border: 1px solid rgba(22, 50, 79, 0.18);
-      background: #ffffff;
-      color: var(--color-text);
-      font-weight: 500;
-      font-size: 0.92rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      cursor: pointer;
+    figure.photo figcaption {
+      background: var(--bg-alt); border: 1px solid var(--line); border-radius: 0 0 var(--radius) var(--radius);
+      padding: 14px 18px; font-size: 14px; color: var(--muted);
     }
-
-    .btn-outline:hover {
-      border-color: rgba(22, 50, 79, 0.32);
-      box-shadow: 0 10px 24px rgba(15, 49, 80, 0.12);
-    }
-
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-      font-size: 0.86rem;
-      color: var(--color-muted);
-    }
-
-    .hero-meta span {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.42rem;
-    }
-
-    .hero-card {
-      border-radius: var(--radius-lg);
-      padding: 1.6rem 1.7rem;
-      background: radial-gradient(circle at top left, #ffffff 0, #f3f7fc 55%, #e7f2f7 100%);
-      box-shadow: var(--shadow-soft);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-pill {
-      position: absolute;
-      right: -40px;
-      top: -30px;
-      width: 180px;
-      opacity: 0.18;
-      transform: rotate(-15deg);
-    }
-
-    .hero-card h2 {
-      font-size: 1.05rem;
-      margin-bottom: 0.3rem;
-      color: var(--color-primary-dark);
-    }
-
-    .hero-card p {
-      font-size: 0.9rem;
-      color: var(--color-muted);
-      margin-bottom: 0.8rem;
-    }
-
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.8rem 1rem;
-      font-size: 0.86rem;
-    }
-
-    .hero-stat-label {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.13em;
-      color: var(--color-muted);
-      margin-bottom: 0.15rem;
-    }
-
-    .hero-stat-value {
-      font-weight: 700;
-      color: var(--color-primary-dark);
-    }
-
-    .hero-photo {
-      margin-top: 1.4rem;
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      border: 1px solid rgba(46, 110, 157, 0.09);
-      position: relative;
-      background: #000;
-    }
-
-    .hero-photo img,
-    .hero-photo video {
-      width: 100%;
-      height: 210px;
-      object-fit: cover;
-    }
-
-    /* Section headings */
-
-    .section-header {
-      margin-bottom: 2.1rem;
-      max-width: 680px;
-    }
-
-    .section-header h2 {
-      font-size: 1.55rem;
-      margin-bottom: 0.4rem;
-      color: var(--color-primary-dark);
-    }
-
-    .section-header p {
-      color: var(--color-muted);
-      font-size: 0.98rem;
-    }
-
-    .tagline {
-      text-transform: uppercase;
-      font-size: 0.78rem;
-      letter-spacing: 0.16em;
-      color: var(--color-secondary);
-      font-weight: 600;
-      margin-bottom: 0.35rem;
-    }
-
-    /* How it works */
-
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 1.4rem;
-    }
-
-    .step-card {
-      background: #ffffff;
-      border-radius: var(--radius-md);
-      padding: 1.2rem 1.1rem;
-      border: 1px solid rgba(22, 50, 79, 0.06);
-      box-shadow: 0 10px 26px rgba(15, 49, 80, 0.06);
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-    }
-
-    .step-number {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 0, var(--color-accent), var(--color-secondary));
-      color: #ffffff;
-      font-size: 0.9rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      margin-bottom: 0.7rem;
-    }
-
-    .step-card h3 {
-      font-size: 0.98rem;
-      margin-bottom: 0.3rem;
-    }
-
-    .step-card p {
-      font-size: 0.9rem;
-      color: var(--color-muted);
-    }
-
-    /* Shared layout */
-
-    .two-col {
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-      gap: 2.8rem;
-      align-items: center;
-    }
-
-    .pill-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.1rem;
-    }
-
-    .pill-card {
-      background: #ffffff;
-      border-radius: var(--radius-md);
-      border: 1px solid rgba(22, 50, 79, 0.06);
-      padding: 1rem 1.1rem;
-      box-shadow: 0 14px 32px rgba(15, 49, 80, 0.08);
-    }
-
-    .pill-card h3 {
-      font-size: 0.95rem;
-      margin-bottom: 0.3rem;
-      color: var(--color-primary-dark);
-    }
-
-    .pill-card p {
-      font-size: 0.88rem;
-      color: var(--color-muted);
-    }
-
-    .section-illustration {
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: 0 18px 40px rgba(12, 58, 99, 0.35);
-      position: relative;
-      background: #000;
-    }
-
-    .section-illustration img {
-      width: 100%;
-      height: 100%;
-      min-height: 240px;
-      object-fit: cover;
-    }
-
-    .section-illustration-badge {
-      position: absolute;
-      bottom: 1.2rem;
-      left: 1.2rem;
-      background: rgba(255, 255, 255, 0.96);
-      border-radius: var(--radius-md);
-      padding: 0.65rem 0.9rem;
-      font-size: 0.8rem;
-      color: var(--color-text);
-      max-width: 220px;
-      box-shadow: 0 14px 32px rgba(10, 55, 85, 0.4);
-    }
-
-    .section-illustration-badge strong {
-      color: var(--color-primary-dark);
-    }
+    figure.photo figcaption strong { color: var(--navy); display: block; font-size: 15px; margin-bottom: 2px; }
 
     /* Pharmacist tabs */
-
-    .pharmacist-tab-bar {
-      display: inline-flex;
-      padding: 0.25rem;
-      border-radius: 999px;
-      background: rgba(22, 50, 79, 0.05);
-      margin-bottom: 1.6rem;
-      gap: 0.25rem;
+    .tab-bar {
+      display: inline-flex; gap: 4px; background: #e8eef3; border-radius: 8px; padding: 4px; margin-bottom: 28px;
     }
-
-    .pharmacist-tab {
-      border: 0;
-      background: transparent;
-      padding: 0.45rem 1rem;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      cursor: pointer;
-      color: var(--color-muted);
-      font-weight: 500;
+    .tab-btn {
+      border: 0; background: transparent; padding: 9px 18px; border-radius: 6px;
+      font-size: 15px; font-family: inherit; cursor: pointer; color: var(--muted); font-weight: 600;
     }
-
-    .pharmacist-tab.active {
-      background: #ffffff;
-      color: var(--color-primary-dark);
-      box-shadow: 0 6px 18px rgba(15, 49, 80, 0.18);
+    .tab-btn.active { background: #ffffff; color: var(--navy); box-shadow: 0 1px 3px rgba(16, 39, 61, 0.18); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .check-list { list-style: none; margin: 0 0 16px; }
+    .check-list li { padding: 7px 0 7px 28px; position: relative; font-size: 15px; color: var(--ink); }
+    .check-list li::before {
+      content: ""; position: absolute; left: 2px; top: 13px; width: 14px; height: 8px;
+      border-left: 3px solid var(--green); border-bottom: 3px solid var(--green);
+      transform: rotate(-45deg) translateY(-2px);
     }
+    .stack-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
 
-    .pharmacist-tab-panel {
-      display: none;
+    /* Tiles */
+    .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .tile {
+      background: #ffffff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px;
     }
-
-    .pharmacist-tab-panel.active {
-      display: block;
-    }
-
-    .pharmacist-join-list {
-      grid-template-columns: minmax(0, 1fr);
-    }
+    .tile h3 { font-size: 17px; color: var(--navy); margin-bottom: 10px; }
+    .tile ul { margin-left: 18px; font-size: 14px; color: var(--muted); }
+    .tile ul li { margin-bottom: 6px; }
+    .hint { font-size: 14px; color: var(--muted); margin-top: 18px; }
 
     /* Referral */
-
-    .referral-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr);
-      gap: 2.4rem;
-      align-items: flex-start;
+    .referral-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 32px; align-items: start; }
+    .kv { list-style: none; margin: 16px 0; }
+    .kv li {
+      display: flex; justify-content: space-between; gap: 16px; padding: 10px 0;
+      border-bottom: 1px solid var(--line); font-size: 15px;
     }
+    .kv li:last-child { border-bottom: 0; }
+    .kv .k { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; padding-top: 2px; }
+    .kv .v { color: var(--navy); font-weight: 600; text-align: right; }
+    .kv .v a { color: var(--blue); }
+    .note { font-size: 14px; color: var(--muted); margin-top: 14px; }
+    .note strong { color: var(--navy); }
 
-    .referral-panel {
-      background: linear-gradient(135deg, #ffffff 0, #f7fbff 45%, #edf4ff 100%);
-      border-radius: var(--radius-lg);
-      padding: 1.6rem 1.8rem;
-      box-shadow: var(--shadow-soft);
-      border: 1px solid rgba(22, 50, 79, 0.09);
+    .form-card {
+      background: #ffffff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px;
     }
-
-    .referral-panel h3 {
-      font-size: 1.08rem;
-      margin-bottom: 0.6rem;
-      color: var(--color-primary-dark);
+    .form-card h3 { font-size: 19px; color: var(--navy); margin-bottom: 6px; }
+    .form-card > p { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; font-size: 14px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-weight: 600; color: var(--ink); }
+    .form-group input, .form-group textarea {
+      border: 1px solid #c4d2de; border-radius: 6px; padding: 10px 12px;
+      font: inherit; font-size: 15px; background: #ffffff; width: 100%;
     }
-
-    .referral-panel p {
-      font-size: 0.9rem;
-      color: var(--color-muted);
-      margin-bottom: 0.9rem;
+    .form-group input:focus, .form-group textarea:focus {
+      outline: 2px solid var(--blue); outline-offset: 0; border-color: var(--blue);
     }
-
-    .referral-list {
-      list-style: none;
-      font-size: 0.95rem;
-    }
-
-    .referral-list li {
-      padding: 0.4rem 0;
-      display: flex;
-      justify-content: space-between;
-      gap: 1.2rem;
-      border-bottom: 1px dashed rgba(22, 50, 79, 0.12);
-    }
-
-    .referral-list span:first-child {
-      font-weight: 600;
-      color: var(--color-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      font-size: 0.82rem;
-    }
-
-    .referral-list span:last-child {
-      color: var(--color-primary-dark);
-      font-weight: 600;
-    }
-
-    .referral-note {
-      margin-top: 0.8rem;
-      font-size: 0.82rem;
-      color: var(--color-muted);
-    }
-
-    .referral-note strong {
-      color: var(--color-primary-dark);
-    }
-
-    .referral-form {
-      background: rgba(255, 255, 255, 0.98);
-      border-radius: var(--radius-lg);
-      padding: 1.6rem 1.7rem;
-      box-shadow: var(--shadow-soft);
-      border: 1px solid rgba(22, 50, 79, 0.06);
-    }
-
-    .referral-form h3 {
-      font-size: 1.02rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .referral-form p {
-      font-size: 0.9rem;
-      color: var(--color-muted);
-      margin-bottom: 1.1rem;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.9rem 1rem;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-      font-size: 0.88rem;
-    }
-
-    .form-group label {
-      font-weight: 500;
-      color: var(--color-text);
-    }
-
-    .form-group input,
-    .form-group textarea,
-    .form-group select {
-      border-radius: 999px;
-      border: 1px solid rgba(22, 50, 79, 0.16);
-      padding: 0.55rem 0.85rem;
-      font: inherit;
-      outline: none;
-      background: rgba(255, 255, 255, 0.96);
-      transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
-    }
-
-    .form-group textarea {
-      min-height: 110px;
-      resize: vertical;
-      border-radius: 16px;
-    }
-
-    .form-group input:focus,
-    .form-group textarea:focus,
-    .form-group select:focus {
-      border-color: var(--color-primary);
-      box-shadow: 0 0 0 1px rgba(47, 111, 163, 0.15);
-      background: #ffffff;
-    }
-
-    .form-actions {
-      margin-top: 1.1rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.7rem;
-      font-size: 0.8rem;
-      color: var(--color-muted);
-    }
-
-    .hint {
-      font-size: 0.78rem;
-      color: var(--color-muted);
-    }
-
+    .form-group textarea { min-height: 110px; resize: vertical; }
+    .form-foot { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-top: 18px; }
+    .form-foot span { font-size: 13px; color: var(--muted); max-width: 340px; }
     .form-thankyou {
-      margin-top: 0.9rem;
-      font-size: 0.86rem;
-      color: var(--color-secondary);
-      background: rgba(111, 160, 67, 0.08);
-      border-radius: 999px;
-      padding: 0.5rem 0.85rem;
+      margin-top: 14px; font-size: 14px; color: #4c7a2e; background: #eef4e6;
+      border-radius: 6px; padding: 10px 14px; display: none;
     }
+    .form-thankyou.show { display: block; }
 
-    /* Eligibility / FAQs */
-
-    .columns-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.3rem;
-    }
-
-    .tile {
-      background: #ffffff;
-      border-radius: var(--radius-md);
-      padding: 1.1rem 1.2rem;
-      border: 1px solid rgba(22, 50, 79, 0.06);
-      box-shadow: 0 14px 32px rgba(15, 49, 80, 0.06);
-      font-size: 0.9rem;
-      color: var(--color-muted);
-    }
-
-    .tile h3 {
-      font-size: 0.98rem;
-      margin-bottom: 0.4rem;
-      color: var(--color-primary-dark);
-    }
-
-    .tile ul {
-      margin-left: 1rem;
-      margin-top: 0.15rem;
-    }
-
-    .tile ul li {
-      margin-bottom: 0.15rem;
-    }
-
-    .faq-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.1rem;
-    }
-
+    /* FAQ */
+    .faq-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .faq-item {
-      padding: 1rem 1.1rem;
-      border-radius: var(--radius-md);
-      background: #ffffff;
-      border: 1px solid rgba(22, 50, 79, 0.06);
-      box-shadow: 0 12px 28px rgba(15, 49, 80, 0.06);
-      font-size: 0.9rem;
-      color: var(--color-muted);
+      background: #ffffff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px;
     }
+    .faq-item h3 { font-size: 16px; color: var(--navy); margin-bottom: 6px; }
+    .faq-item p { font-size: 14px; color: var(--muted); }
 
-    .faq-item h3 {
-      font-size: 0.96rem;
-      margin-bottom: 0.35rem;
-      color: var(--color-primary-dark);
-    }
-
-    /* About */
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 2.5rem;
-      align-items: center;
-    }
-
-    .badge-inline {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.25rem 0.7rem;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      background: rgba(47, 111, 163, 0.08);
-      color: var(--color-primary-dark);
-      margin-bottom: 0.55rem;
-    }
-
-    .about-list {
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.7rem 1.2rem;
-      font-size: 0.9rem;
-      color: var(--color-muted);
-    }
-
-    .about-list li::before {
-      content: "•";
-      color: var(--color-secondary);
-      font-weight: 700;
-      display: inline-block;
-      width: 1rem;
-      margin-left: -1rem;
-    }
+    /* About / contact */
+    .about-list { list-style: none; margin: 18px 0; }
+    .about-list li { padding: 6px 0 6px 22px; position: relative; font-size: 15px; color: var(--muted); }
+    .about-list li::before { content: "•"; color: var(--green); font-weight: 700; position: absolute; left: 4px; }
 
     /* Footer */
-
-    footer {
-      background: #0f2840;
-      color: rgba(230, 239, 252, 0.92);
-      padding: 2.4rem 1.5rem 1.6rem;
-      margin-top: 2rem;
+    footer { background: var(--navy-dark); color: #dbe7f2; padding: 44px 0 24px; margin-top: 0; }
+    .footer-cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 36px; font-size: 14px; }
+    .footer-cols h3 { font-size: 17px; color: #ffffff; margin-bottom: 8px; }
+    .footer-cols h4 {
+      font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em;
+      color: #9db4c8; margin-bottom: 10px;
     }
-
-    .footer-inner {
-      max-width: var(--max-width);
-      margin: 0 auto;
-    }
-
-    .footer-columns {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr 1fr;
-      gap: 1.8rem;
-      font-size: 0.86rem;
-    }
-
-    .footer-brand {
-      max-width: 340px;
-    }
-
-    .footer-brand h3 {
-      font-size: 1.02rem;
-      margin-bottom: 0.35rem;
-    }
-
-    .footer-brand p {
-      color: rgba(215, 228, 245, 0.92);
-    }
-
-    .footer-heading {
-      font-weight: 600;
-      font-size: 0.9rem;
-      margin-bottom: 0.5rem;
-      text-transform: uppercase;
-      letter-spacing: 0.13em;
-      color: rgba(233, 243, 255, 0.96);
-    }
-
-    .footer-list {
-      list-style: none;
-      display: grid;
-      gap: 0.25rem;
-    }
-
-    .footer-list a {
-      color: rgba(215, 228, 245, 0.92);
-    }
-
+    .footer-cols ul { list-style: none; }
+    .footer-cols ul li { margin-bottom: 6px; }
+    .footer-cols a { color: #dbe7f2; }
+    .footer-cols a:hover { color: #ffffff; text-decoration: underline; }
     .footer-meta {
-      margin-top: 1.3rem;
-      padding-top: 0.9rem;
-      border-top: 1px solid rgba(182, 201, 225, 0.26);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.7rem;
-      font-size: 0.75rem;
-      color: rgba(198, 214, 236, 0.88);
+      margin-top: 32px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      font-size: 13px; color: #9db4c8;
     }
-
-    .footer-meta span {
-      opacity: 0.9;
-    }
-
-    /* Responsive */
 
     @media (max-width: 960px) {
-      .hero-grid,
-      .two-col,
-      .referral-grid,
-      .about-grid,
-      .footer-columns {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .hero {
-        padding-top: 3.4rem;
-      }
-
-      .hero-card {
-        margin-top: 0.7rem;
-      }
-
-      .steps-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-
-      .pill-list {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .columns-3 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .faq-list {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .form-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .header-inner {
-        align-items: center;
-      }
-
-      nav {
-        align-items: flex-start;
-      }
+      .two-col, .two-col.flip, .referral-grid { grid-template-columns: 1fr; gap: 32px; }
+      .steps { grid-template-columns: repeat(3, 1fr); }
+      .tiles { grid-template-columns: 1fr 1fr; }
+      .faq-list { grid-template-columns: 1fr; }
+      .footer-cols { grid-template-columns: 1fr 1fr; }
+      .hero-photo img { height: 320px; }
     }
 
     @media (max-width: 760px) {
-      .top-bar-inner {
-        justify-content: center;
-      }
-
-      /* Header layout on mobile */
-      .header-inner {
-        flex-wrap: wrap;
-        gap: 0.9rem;
-      }
-
-      .brand {
-        flex: 1 1 100%;
-      }
-
-      .brand-logo {
-        width: 68px;
-        height: 68px;
-      }
-
-      .brand-text span:first-child {
-        font-size: 1.1rem;
-      }
-
-      .hero-grid {
-        gap: 2.4rem;
-      }
-
-      .steps-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .columns-3 {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .nav-toggle {
-        display: flex;
-      }
-
-      nav {
-        width: 100%;
-        justify-content: flex-end;
-      }
-
+      .header-inner { flex-wrap: wrap; gap: 12px; }
+      .brand img { height: 54px; }
+      .brand-text .line1, .brand-text .line2 { font-size: 18px; }
+      nav.primary { margin-left: auto; }
+      .nav-toggle { display: flex; }
       .nav-links {
-        position: absolute;
-        top: 100%;
-        right: 0;
-        left: 0;
-        background: #ffffff;
-        border-bottom: 1px solid rgba(15, 49, 80, 0.08);
-        display: none;
-        flex-direction: column;
-        padding: 0.7rem 1.5rem 1rem;
-        gap: 0.6rem;
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        background: #ffffff; border-bottom: 1px solid var(--line);
+        flex-direction: column; align-items: flex-start; gap: 0; padding: 6px 24px 14px;
       }
-
-      .nav-links.open {
-        display: flex;
-      }
-
-      /* Keep a visible Book/Refer action on mobile */
-      .nav-cta {
-        display: inline-flex;
-        margin-left: auto;
-        padding: 0.5rem 0.95rem;
-        font-size: 0.88rem;
-      }
-
-      .footer-columns {
-        gap: 2rem;
-      }
+      .nav-links.open { display: flex; }
+      .nav-links li { width: 100%; }
+      .nav-links a { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); width: 100%; }
+      .nav-links a:hover { border-bottom-color: var(--line); }
+      .btn-join { margin-left: auto; }
+      .hero-photo img { height: 240px; object-position: 68% center; }
+      .join-band h2 { font-size: 22px; }
+      .intro h1 { font-size: 30px; }
+      .section { padding: 48px 0; }
+      .section h2 { font-size: 24px; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .card-grid, .tiles, .form-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .footer-cols { grid-template-columns: 1fr; }
+      .topbar-inner { justify-content: center; }
     }
 
     @media (max-width: 520px) {
-      .hero {
-        padding-top: 2.8rem;
-      }
-
-      .hero-card {
-        padding: 1.3rem 1.35rem;
-      }
-
-      .steps-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .section {
-        padding-inline: 1.25rem;
-      }
-
-      .brand-text span:first-child {
-        font-size: 1.04rem;
-      }
+      .steps { grid-template-columns: 1fr; }
+      figure.photo img { height: 240px; }
     }
   </style>
   <script type="application/ld+json">
@@ -1232,701 +466,514 @@
 
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
-  <div class="page">
 
-    <!-- Top bar -->
-    <div class="top-bar">
-      <div class="top-bar-inner">
-        <span>Phone: <strong>03 4250 9553</strong></span>
-        <span>Fax: <strong>03 9022 7830</strong></span>
-        <span>Email: <a href="mailto:hmr@mymedicationreview.com.au">hmr@mymedicationreview.com.au</a></span>
-        <span>HealthLink ID: <strong>medrview</strong></span>
+  <!-- Top contact bar -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span>Phone: <strong>03 4250 9553</strong></span>
+      <span>Fax: <strong>03 9022 7830</strong></span>
+      <span>Email: <a href="mailto:hmr@mymedicationreview.com.au">hmr@mymedicationreview.com.au</a></span>
+      <span>HealthLink ID: <strong>medrview</strong></span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#home" class="brand">
+        <img src="assets/logo-emblem.png" alt="Medication Review Australia logo" width="597" height="600" />
+        <span class="brand-text">
+          <span class="line1">Medication</span><br />
+          <span class="line2"><span class="w-review">Review</span> <span class="w-australia">Australia</span></span>
+        </span>
+      </a>
+      <nav class="primary" aria-label="Primary">
+        <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+        <ul id="primary-nav" class="nav-links">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#how-it-works">Services</a></li>
+          <li><a href="#for-pharmacists">Pharmacist</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a href="#for-pharmacists" class="btn btn-join">Join Our Team</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero photo -->
+    <figure class="hero-photo" id="home">
+      <img src="assets/hero-pharmacist.jpg" alt="Pharmacist in a pharmacy" width="1600" height="612" />
+    </figure>
+
+    <!-- Green banner — its own band below the photo, no overlap with any text or card -->
+    <div class="join-band">
+      <div class="join-band-inner">
+        <div>
+          <h2>PHARMACIST: JOIN OUR TEAM</h2>
+          <p>Partner with us for better patient health.</p>
+        </div>
+        <a href="#for-pharmacists" class="btn btn-white">Explore opportunities</a>
       </div>
     </div>
 
-    <!-- Header / navigation -->
-    <header>
-      <div class="header-inner">
-        <a href="#main" class="brand">
-          <div class="brand-logo">
-            <img src="assets/logo-emblem.png" alt="Medication Review Australia logo" width="180" height="155" />
-          </div>
-          <div class="brand-text">
-            <span>
-              <span class="brand-word-blue">Medication</span>
-              <span class="brand-word-green">Review</span>
-            </span>
-            <span>Home Medicines Review service</span>
-          </div>
-        </a>
-
-        <nav aria-label="Primary">
-          <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
-            <span></span><span></span><span></span>
-          </button>
-          <div id="primary-nav" class="nav-links">
-            <a href="#how-it-works">How it works</a>
-            <a href="#for-gps">GPs</a>
-            <a href="#for-pharmacists">Pharmacists</a>
-            <a href="#for-patients">Patients</a>
-            <a href="#eligibility">Eligibility</a>
-            <a href="#faq">FAQs</a>
-            <a href="#contact">Contact</a>
-          </div>
-        </nav>
-
-        <a href="#referral" class="nav-cta">Refer a patient ▸</a>
-      </div>
-    </header>
-
-    <main id="main">
-
-      <!-- Hero -->
-      <section class="section hero">
-        <div class="section-inner hero-grid">
-          <div>
-            <div class="eyebrow">Medication Review Australia</div>
-            <h1>Because each pill should have a purpose.</h1>
-            <div class="hero-highlight">
-              <span>Home Medicines Review · GP-partnered · Patient-centred</span>
-            </div>
-            <p>
-              Medication Review works with general practitioners, pharmacists and patients to deliver comprehensive Home Medicines Reviews across Australia – simplifying complex regimens, reducing risk and improving everyday quality of life.
-            </p>
-
-            <div class="hero-actions">
-              <a href="#referral" class="btn-primary">GPs – submit a referral</a>
-              <a href="#how-it-works" class="btn-outline">How the service works</a>
-            </div>
-
-            <div class="hero-meta">
-              <span>ABN: <strong>428 204 018 61</strong></span>
-              <span>Phone: <strong>03 4250 9553</strong></span>
-              <span>Email: <strong><a href="mailto:hmr@mymedicationreview.com.au">hmr@mymedicationreview.com.au</a></strong></span>
-            </div>
-          </div>
-
-          <aside class="hero-card" aria-label="At a glance">
-            <img class="hero-pill" src="assets/pill-overlay.png" alt="" aria-hidden="true" />
-            <h2>Home Medicines Review made easy</h2>
-            <p>
-              We handle the scheduling and home visit, then send clear recommendations back to the referring GP.
-            </p>
-
-            <div class="hero-stats">
-              <div>
-                <div class="hero-stat-label">Focus</div>
-                <div class="hero-stat-value">Complex &amp; high-risk patients</div>
-              </div>
-              <div>
-                <div class="hero-stat-label">Approach</div>
-                <div class="hero-stat-value">Collaborative with GPs</div>
-              </div>
-              <div>
-                <div class="hero-stat-label">Setting</div>
-                <div class="hero-stat-value">In-home consultation</div>
-              </div>
-              <div>
-                <div class="hero-stat-label">Location</div>
-                <div class="hero-stat-value">Australia-based service</div>
-              </div>
-            </div>
-
-            <div class="hero-photo">
-              <video autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.jpg" aria-label="Pharmacist reviewing a patient's medicines at home">
-                <source src="assets/Video_Modification_for_Website_Banner.mp4" type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      <!-- How it works -->
-      <section id="how-it-works" class="section section-alt">
-        <div class="section-inner">
-          <div class="section-header">
-            <div class="tagline">How it works</div>
-            <h2>A simple, structured Home Medicines Review pathway</h2>
-            <p>
-              From referral to report, Medication Review keeps the process straightforward for GPs, pharmacists and patients while maintaining a high standard of clinical care.
-            </p>
-          </div>
-
-          <div class="steps-grid">
-            <div class="step-card">
-              <div class="step-number">1</div>
-              <h3>GP sends referral</h3>
-              <p>
-                The GP or practice nurse sends an HMR referral, current medication list and relevant history via email, fax or HealthLink (<strong>medrview</strong>).
-              </p>
-            </div>
-            <div class="step-card">
-              <div class="step-number">2</div>
-              <h3>We contact the patient</h3>
-              <p>
-                Our accredited pharmacist contacts the patient or carer, explains the service and arranges a convenient time for a home consultation.
-              </p>
-            </div>
-            <div class="step-card">
-              <div class="step-number">3</div>
-              <h3>Comprehensive review</h3>
-              <p>
-                At the review, we reconcile all medicines – prescribed, over-the-counter and complementary – and discuss adherence, side effects, devices and lifestyle factors.
-              </p>
-            </div>
-            <div class="step-card">
-              <div class="step-number">4</div>
-              <h3>Clear written report</h3>
-              <p>
-                A structured report with practical, evidence-informed recommendations is sent securely to the referring GP for consideration and follow-up.
-              </p>
-            </div>
-            <div class="step-card">
-              <div class="step-number">5</div>
-              <h3>Ongoing support</h3>
-              <p>
-                We are available to clarify recommendations, assist with patient education and support follow-up medication reviews where required.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- For GPs -->
-      <section id="for-gps" class="section">
-        <div class="section-inner two-col">
-          <div>
-            <div class="section-header">
-              <div class="tagline">For General Practitioners</div>
-              <h2>Designed for busy primary care teams.</h2>
-              <p>
-                Medication Review complements your work in the consulting room, providing detailed medication assessments you can rely on when managing complex patients.
-              </p>
-            </div>
-
-            <div class="pill-list">
-              <div class="pill-card">
-                <h3>Simple referral options</h3>
-                <p>
-                  Refer directly via <strong>HealthLink ID: medrview</strong>, secure email or fax. Our team takes care of contacting the patient and arranging the review.
-                </p>
-              </div>
-              <div class="pill-card">
-                <h3>Clear clinical recommendations</h3>
-                <p>
-                  Reports are concise, actionable and structured for rapid review – including priority issues, suggested changes and patient education needs.
-                </p>
-              </div>
-              <div class="pill-card">
-                <h3>Focus on safety &amp; quality use of medicines</h3>
-                <p>
-                  Particular attention is given to high-risk medicines, polypharmacy, recent hospital discharge and potential drug–drug interactions.
-                </p>
-              </div>
-              <div class="pill-card">
-                <h3>Collaborative communication</h3>
-                <p>
-                  We’re available to discuss complex cases and ensure recommendations align with your treatment goals and the patient’s preferences.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="section-illustration">
-            <img src="assets/gp-reviewing-report.jpg" alt="GP reviewing a Medication Review report at the clinic desk" width="1600" height="854" loading="lazy" decoding="async" />
-            <div class="section-illustration-badge">
-              <strong>GP-centred workflow</strong><br />
-              Less time chasing details, more time for clinical decisions.
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- For Pharmacists with tabs (JOIN FIRST) -->
-      <section id="for-pharmacists" class="section section-alt">
-        <div class="section-inner">
-          <div class="section-header">
-            <div class="tagline">For Pharmacists</div>
-            <h2>Working together to optimise medicines.</h2>
-            <p>
-              Medication Review is pharmacist-led. We value close collaboration with community pharmacies and accredited pharmacists to support safe and effective medicine use for shared patients.
-            </p>
-          </div>
-
-          <div class="pharmacist-tab-bar" role="tablist" aria-label="Pharmacist options">
-            <button class="pharmacist-tab active" type="button" data-tab="join" role="tab" aria-selected="true">
-              Join our team &amp; enquiries
-            </button>
-            <button class="pharmacist-tab" type="button" data-tab="overview" role="tab" aria-selected="false">
-              Service overview
-            </button>
-          </div>
-
-          <!-- Join tab panel – visible by default -->
-          <div class="pharmacist-tab-panel active" data-tab-panel="join" role="tabpanel" aria-hidden="false">
-            <div class="two-col">
-              <div>
-                <h3 style="margin-bottom:0.4rem;">Join our pharmacist team</h3>
-                <p style="color:var(--color-muted); margin-bottom:0.7rem;">
-                  We partner with accredited pharmacists who are passionate about medication safety, clear communication and patient-centred care.
-                </p>
-
-                <ul class="about-list pharmacist-join-list">
-                  <li>Work with GP practices on complex, high-risk patients</li>
-                  <li>Flexible workload and referral-based reviews</li>
-                  <li>Support from an organised, clinically focused HMR service</li>
-                  <li>Opportunities for ongoing collaboration and feedback</li>
-                </ul>
-
-                <p style="color:var(--color-muted); margin-top:0.8rem;">
-                  To express interest in joining the team, you can send your CV and accreditation details to
-                  <strong>hmr@mymedicationreview.com.au</strong> or use the enquiry form below and we will contact you.
-                </p>
-
-                <div class="hero-actions" style="margin-top:0.6rem;">
-                  <a href="#referral" class="btn-primary">
-                    Email us to join
-                  </a>
-                  <a href="#referral" class="btn-outline">
-                    Pharmacist enquiry form
-                  </a>
-                </div>
-              </div>
-
-              <div class="section-illustration">
-                <img src="assets/pharmacist-team.jpg" alt="Group of pharmacists collaborating on home medicines reviews" width="1600" height="1264" loading="lazy" decoding="async" />
-                <div class="section-illustration-badge">
-                  <strong>Join our team</strong><br />
-                  Collaborative, patient-centred HMR practice.
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Service overview tab panel – hidden by default -->
-          <div class="pharmacist-tab-panel" data-tab-panel="overview" role="tabpanel" aria-hidden="true">
-            <div class="two-col">
-              <div class="section-illustration">
-                <img src="assets/pharmacist-reviewing-chart.jpg" alt="Accredited pharmacist checking organised patient medicines and a medication chart" width="1600" height="882" loading="lazy" decoding="async" />
-                <div class="section-illustration-badge">
-                  <strong>Because each pill should have a purpose.</strong><br />
-                  Partnering with pharmacists to optimise every regimen.
-                </div>
-              </div>
-
-              <div>
-                <div class="pill-list">
-                  <div class="pill-card">
-                    <h3>Respecting existing pharmacy relationships</h3>
-                    <p>
-                      We encourage patients to nominate their usual pharmacy and ensure medication lists and plans can be shared back for dose administration aids, counselling and follow-up.
-                    </p>
-                  </div>
-                  <div class="pill-card">
-                    <h3>Accredited pharmacist involvement</h3>
-                    <p>
-                      HMRs are conducted by accredited pharmacists with training in medication management, in line with current program rules and professional standards.
-                    </p>
-                  </div>
-                  <div class="pill-card">
-                    <h3>Practical recommendations</h3>
-                    <p>
-                      Reports highlight adherence solutions, device training needs and opportunities to simplify regimens that can be supported by the patient’s regular pharmacy.
-                    </p>
-                  </div>
-                  <div class="pill-card">
-                    <h3>Easy communication</h3>
-                    <p>
-                      Pharmacists can contact us with queries about shared patients, clarification of recommendations or to coordinate follow-up.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- For patients -->
-      <section id="for-patients" class="section">
-        <div class="section-inner two-col">
-          <div class="section-illustration">
-            <img src="assets/patient-medications-organised.jpg" alt="Organised patient medicines in a weekly dose organiser on a kitchen table with a pharmacist present" width="1600" height="678" loading="lazy" decoding="async" />
-            <div class="section-illustration-badge">
-              <strong>Patients &amp; carers feel supported</strong><br />
-              Time to ask questions in a calm, familiar environment.
-            </div>
-          </div>
-
-          <div>
-            <div class="section-header">
-              <div class="tagline">For patients &amp; carers</div>
-              <h2>A calm conversation about medicines, at home.</h2>
-              <p>
-                A Home Medicines Review is a chance to sit down with a pharmacist, away from the pharmacy counter, and talk through every medicine in detail.
-              </p>
-            </div>
-
-            <div class="pill-list">
-              <div class="pill-card">
-                <h3>We come to you</h3>
-                <p>
-                  Reviews are conducted in your home at a time that suits you, your family or your carer.
-                </p>
-              </div>
-              <div class="pill-card">
-                <h3>Plain-language explanations</h3>
-                <p>
-                  We explain what each medicine is for, how to take it correctly and what side effects to watch for – in terms that make sense.
-                </p>
-              </div>
-              <div class="pill-card">
-                <h3>Up-to-date medication list</h3>
-                <p>
-                  You receive a clear list of your current medicines that can be shared with your GP, specialists, hospital team and family.
-                </p>
-              </div>
-              <div class="pill-card">
-                <h3>Support for carers</h3>
-                <p>
-                  Carers are welcome to be present, ask questions and help design medication routines that actually work day to day.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Eligibility / who may benefit -->
-      <section id="eligibility" class="section section-alt">
-        <div class="section-inner">
-          <div class="section-header">
-            <div class="tagline">Eligibility &amp; is this right for me?</div>
-            <h2>Who can have a Home Medicines Review?</h2>
-            <p>
-              Your GP decides if a Home Medicines Review is clinically appropriate. In general, it’s available for people living at home who have a Medicare or DVA card and may be at risk of problems with their medicines.
-            </p>
-          </div>
-
-          <div class="columns-3">
-            <div class="tile">
-              <h3>Basic eligibility</h3>
-              <ul>
-                <li>You have a current Medicare or DVA card.</li>
-                <li>You live in your own home or a community setting (not as a permanent resident in residential aged care).</li>
-                <li>Your GP believes you are at risk of, or already experiencing, medication-related problems.</li>
-                <li>There is an identifiable clinical need for a Home Medicines Review.</li>
-              </ul>
-            </div>
-            <div class="tile">
-              <h3>Common reasons your GP may suggest an HMR</h3>
-              <ul>
-                <li>You take several regular medicines, especially five or more.</li>
-                <li>You see more than one doctor or get medicines from different places.</li>
-                <li>You’ve recently started new medicines or had your doses changed.</li>
-                <li>You’ve recently been in hospital or to the emergency department.</li>
-                <li>You feel unwell after taking medicines or are worried about side effects.</li>
-                <li>You sometimes miss doses or find your schedule hard to manage.</li>
-              </ul>
-            </div>
-            <div class="tile">
-              <h3>Who should you talk to?</h3>
-              <ul>
-                <li>Start with your GP or practice nurse – they decide if an HMR is right for you.</li>
-                <li>You can bring a family member or carer to your GP appointment and the home visit.</li>
-                <li>If you look after someone else, ask their GP whether an HMR could help them.</li>
-              </ul>
-            </div>
-          </div>
-
-          <p class="hint" style="margin-top:1.1rem;">
-            Only a GP can write a referral for a Home Medicines Review (Medicare item 900). They’ll explain how the service works and any costs related to the GP consultation.
+    <!-- Intro -->
+    <section class="section intro">
+      <div class="wrap two-col">
+        <div>
+          <div class="eyebrow">Medication Review Australia</div>
+          <h1>Because each pill should have a purpose.</h1>
+          <span class="tagline-pill">Home Medicines Review · GP-partnered · Patient-centred</span>
+          <p class="lead">
+            Medication Review works with general practitioners, pharmacists and patients to deliver comprehensive Home Medicines Reviews across Australia – simplifying complex regimens, reducing risk and improving everyday quality of life.
           </p>
-        </div>
-      </section>
-
-      <!-- Referral & contact -->
-      <section id="referral" class="section">
-        <div class="section-inner referral-grid">
-          <div class="referral-panel">
-            <div class="tagline">Referral options</div>
-            <h3>Send an HMR referral to Medication Review</h3>
-            <p>
-              GPs and practice nurses can refer via their preferred secure channel. Please include a current medication list, relevant history and contact details for the patient or carer.
-            </p>
-
-            <ul class="referral-list">
-              <li>
-                <span>Email</span>
-                <span><a href="mailto:hmr@mymedicationreview.com.au">hmr@mymedicationreview.com.au</a></span>
-              </li>
-              <li>
-                <span>Fax</span>
-                <span>03 9022 7830</span>
-              </li>
-              <li>
-                <span>HealthLink</span>
-                <span>ID: <strong>medrview</strong></span>
-              </li>
-              <li>
-                <span>Phone (enquiries)</span>
-                <span>03 4250 9553</span>
-              </li>
-              <li>
-                <span>Website</span>
-                <span><a href="https://www.mymedicationreview.com.au">www.mymedicationreview.com.au</a></span>
-              </li>
-            </ul>
-
-            <div class="hero-actions" style="margin-top:0.9rem;">
-              <a href="assets/medication-review-contact.vcf" class="btn-outline" download>
-                Download vCard (add to contacts)
-              </a>
-            </div>
-
-            <p class="referral-note">
-              <strong>Tip:</strong> Practices can save these details into their address book or clinical software to make future referrals faster.
-            </p>
+          <div class="intro-actions">
+            <a href="#referral" class="btn btn-green">GPs – submit a referral</a>
+            <a href="#how-it-works" class="btn btn-outline">How the service works</a>
           </div>
-
-          <!-- ENQUIRY FORM: AJAX to backend, no Outlook, no redirect -->
-          <form class="referral-form" id="enquiry-form">
-            <div class="tagline">Quick enquiry form</div>
-            <h3>Ask a question or request a call back</h3>
-            <p>
-              Use this form for general questions about the service. To send clinical referrals, please continue to use email, fax or HealthLink.
-            </p>
-
-            <div class="form-grid">
-              <div class="form-group">
-                <label for="gp-name">Your name</label>
-                <input id="gp-name" type="text" name="gp-name" placeholder="Dr Jane Smith" />
-              </div>
-              <div class="form-group">
-                <label for="practice">Practice / organisation</label>
-                <input id="practice" type="text" name="practice" placeholder="Example Medical Centre" />
-              </div>
-              <div class="form-group">
-                <label for="email">Email</label>
-                <input id="email" type="email" name="email" placeholder="you@example.com" />
-              </div>
-              <div class="form-group">
-                <label for="phone">Phone</label>
-                <input id="phone" type="tel" name="phone" placeholder="Mobile or practice phone" />
-              </div>
-              <div class="form-group" style="grid-column:1/-1;">
-                <label for="message">How can we help?</label>
-                <textarea id="message" name="message" placeholder="Briefly describe your enquiry or request."></textarea>
-              </div>
-            </div>
-
-            <div class="form-actions">
-              <button type="submit" class="btn-primary">Submit enquiry</button>
-              <span>Submitting this form does not send a clinical referral. Please do not include urgent or emergency information.</span>
-            </div>
-          </form>
-        </div>
-      </section>
-
-      <!-- FAQs -->
-      <section id="faq" class="section section-alt">
-        <div class="section-inner">
-          <div class="section-header">
-            <div class="tagline">FAQs</div>
-            <h2>Common questions about Home Medicines Review</h2>
-            <p>
-              If you have a question that isn’t answered here, contact Medication Review and we’ll be happy to provide more detail.
-            </p>
-          </div>
-
-
-          <div class="faq-list">
-            <div class="faq-item">
-              <h3>What is a Home Medicines Review (HMR)?</h3>
-              <p>
-                A Home Medicines Review is a structured, GP-initiated service where an accredited pharmacist reviews a patient’s medicines at home, then provides a written report and recommendations back to the GP.
-              </p>
-            </div>
-            <div class="faq-item">
-              <h3>Am I eligible for a Home Medicines Review?</h3>
-              <p>
-                Your GP decides if a Home Medicines Review is clinically appropriate. In general, it is for people living at home who have a current Medicare or DVA card and may be at risk of medicine-related problems — for example, people taking five or more regular medicines, people who have recently been in hospital, or people who find their medicine schedule hard to manage. People living permanently in residential aged care are not eligible for this service.
-              </p>
-            </div>
-            <div class="faq-item">
-              <h3>Who can refer a patient for a Home Medicines Review?</h3>
-              <p>
-                Only a GP can write a referral for a Home Medicines Review (Medicare item 900). The GP or practice nurse sends the referral, current medication list and relevant history to Medication Review by email, fax or HealthLink (ID: medrview). Patients cannot refer themselves — ask your GP whether an HMR is right for you.
-              </p>
-            </div>
-            <div class="faq-item">
-              <h3>What happens during the home visit?</h3>
-              <p>
-                The accredited pharmacist visits at a time that suits the patient, family or carer, and reviews all medicines — prescribed, over-the-counter and complementary. The pharmacist talks through adherence, side effects, devices and lifestyle factors, and explains what each medicine is for in plain language. Carers are welcome to be present and ask questions.
-              </p>
-            </div>
-            <div class="faq-item">
-              <h3>What should I have ready for the review?</h3>
-              <p>
-                It helps to have all of your medicines together in one place, including prescribed medicines, over-the-counter medicines, vitamins and complementary medicines, as well as an up-to-date medication list if you have one. Write down any questions you have about your medicines. A family member or carer is welcome to sit in on the visit.
-              </p>
-            </div>
-            <div class="faq-item">
-              <h3>What happens after the review?</h3>
-              <p>
-                The pharmacist sends a structured written report with practical, evidence-informed recommendations securely to the referring GP, who considers the recommendations and follows up with the patient. Medication Review is available to clarify recommendations, help with patient education, and support follow-up medication reviews where required.
-              </p>
-            </div>
-            <div class="faq-item">
-              <h3>Is there a cost to the patient?</h3>
-              <p>
-                The pharmacist’s review itself is generally funded for eligible patients under existing government programs. GP consultation fees are determined by each practice. Patients should confirm any potential costs with their GP clinic.
-              </p>
-            </div>
-            <div class="faq-item">
-              <h3>How soon after referral will the review occur?</h3>
-              <p>
-                Timeframes depend on patient availability and location, but we aim to make first contact promptly after receiving a referral and to complete the review as soon as practical for the patient and GP.
-              </p>
-            </div>
-            <div class="faq-item">
-              <h3>Which areas do you cover?</h3>
-              <p>
-                Medication Review provides services across selected regions in Australia. Coverage depends on location and availability. Practices can contact us for current service areas.
-              </p>
-            </div>
-            <div class="faq-item">
-              <h3>Is my information kept private?</h3>
-              <p>
-                Your medication information is shared securely with your referring GP as part of the review, and the written report goes back to your GP for follow-up. If you have questions about how your information is handled, contact Medication Review directly and we will be happy to explain.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- About / contact summary -->
-      <section id="contact" class="section">
-        <div class="section-inner about-grid">
-          <div>
-            <div class="badge-inline">
-              Medication Review · Because each pill should have a purpose.
-            </div>
-            <h2 style="margin-bottom:0.4rem;">Professional, patient-centred medication reviews.</h2>
-            <p style="color:var(--color-muted); margin-bottom:1rem;">
-              Medication Review is dedicated to improving the safe and effective use of medicines in the community. We partner with general practices, specialists, community pharmacies, patients and carers to deliver high-quality Home Medicines Reviews.
-            </p>
-
-            <ul class="about-list">
-              <li>Accredited pharmacists with a focus on complex care</li>
-              <li>Clear, structured reports for GPs and primary care teams</li>
-              <li>Respectful, patient-centred consultations in the patient’s home</li>
-              <li>Support for carers and families navigating complex regimens</li>
-            </ul>
-
-            <p style="margin-top:1.2rem; font-size:0.9rem; color:var(--color-muted);">
-              For more information or to discuss how Medication Review can support your practice, contact us via phone, email or the enquiry form above.
-            </p>
-          </div>
-
-          <div class="referral-panel">
-            <h3>Contact details</h3>
-            <p style="font-size:0.9rem; color:var(--color-muted);">
-              We welcome enquiries from GPs, nurses, pharmacists, allied health professionals, patients and carers.
-            </p>
-
-            <ul class="referral-list" style="margin-bottom:0.6rem;">
-              <li>
-                <span>Website</span>
-                <span><a href="https://www.mymedicationreview.com.au">www.mymedicationreview.com.au</a></span>
-              </li>
-              <li>
-                <span>Phone</span>
-                <span>03 4250 9553</span>
-              </li>
-              <li>
-                <span>Fax</span>
-                <span>03 9022 7830</span>
-              </li>
-              <li>
-                <span>Email</span>
-                <span><a href="mailto:hmr@mymedicationreview.com.au">hmr@mymedicationreview.com.au</a></span>
-              </li>
-              <li>
-                <span>HealthLink</span>
-                <span>ID: <strong>medrview</strong></span>
-              </li>
-              <li>
-                <span>ABN</span>
-                <span>428 204 018 61</span>
-              </li>
-            </ul>
-
-            <p class="hint">
-              <strong>GPs:</strong> Please continue to send formal referrals via email, fax or HealthLink as per your normal workflow.
-            </p>
-          </div>
-        </div>
-      </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer>
-      <div class="footer-inner">
-        <div class="footer-columns">
-          <div class="footer-brand">
-            <h3>Medication Review</h3>
-            <p>
-              Independent Home Medicines Review service partnering with Australian general practices to improve the safe and effective use of medicines at home.
-            </p>
-          </div>
-          <div>
-            <div class="footer-heading">Contact</div>
-            <ul class="footer-list">
-              <li>Phone: 03 4250 9553</li>
-              <li>Fax: 03 9022 7830</li>
-              <li>Email: <a href="mailto:hmr@mymedicationreview.com.au">hmr@mymedicationreview.com.au</a></li>
-              <li>HealthLink ID: medrview</li>
-              <li>Website: <a href="https://www.mymedicationreview.com.au">www.mymedicationreview.com.au</a></li>
-            </ul>
-          </div>
-          <div>
-            <div class="footer-heading">Service</div>
-            <ul class="footer-list">
-              <li><a href="#how-it-works">How it works</a></li>
-              <li><a href="#for-gps">For GPs</a></li>
-              <li><a href="#for-pharmacists">For pharmacists</a></li>
-              <li><a href="#for-patients">For patients</a></li>
-              <li><a href="#eligibility">Eligibility</a></li>
-              <li><a href="#referral">Referral details</a></li>
-            </ul>
+          <div class="intro-meta">
+            <span>ABN: <strong>428 204 018 61</strong></span>
+            <span>Phone: <strong>03 4250 9553</strong></span>
+            <span>Email: <strong><a href="mailto:hmr@mymedicationreview.com.au">hmr@mymedicationreview.com.au</a></strong></span>
           </div>
         </div>
 
-        <div class="footer-meta">
-          <span>© <span id="year"></span> Medication Review. ABN 428 204 018 61.</span>
-          <span>This website provides general information only and is not a substitute for individual medical advice.</span>
+        <aside class="info-card" aria-label="At a glance">
+          <h2>Home Medicines Review made easy</h2>
+          <p>We handle the scheduling and home visit, then send clear recommendations back to the referring GP.</p>
+          <div class="stats">
+            <div>
+              <div class="stat-label">Focus</div>
+              <div class="stat-value">Complex &amp; high-risk patients</div>
+            </div>
+            <div>
+              <div class="stat-label">Approach</div>
+              <div class="stat-value">Collaborative with GPs</div>
+            </div>
+            <div>
+              <div class="stat-label">Setting</div>
+              <div class="stat-value">In-home consultation</div>
+            </div>
+            <div>
+              <div class="stat-label">Location</div>
+              <div class="stat-value">Australia-based service</div>
+            </div>
+          </div>
+          <div class="video-box">
+            <video controls preload="metadata" poster="assets/video-poster.jpg" aria-label="Pharmacist reviewing a patient's medicines at home">
+              <source src="assets/Video_Modification_for_Website_Banner.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- How it works / Services -->
+    <section id="how-it-works" class="section alt">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">How it works</div>
+          <h2>A simple, structured Home Medicines Review pathway</h2>
+          <p class="lede">From referral to report, Medication Review keeps the process straightforward for GPs, pharmacists and patients while maintaining a high standard of clinical care.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h3>GP sends referral</h3>
+            <p>The GP or practice nurse sends an HMR referral, current medication list and relevant history via email, fax or HealthLink (<strong>medrview</strong>).</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h3>We contact the patient</h3>
+            <p>Our accredited pharmacist contacts the patient or carer, explains the service and arranges a convenient time for a home consultation.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <h3>Comprehensive review</h3>
+            <p>At the review, we reconcile all medicines – prescribed, over-the-counter and complementary – and discuss adherence, side effects, devices and lifestyle factors.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <h3>Clear written report</h3>
+            <p>A structured report with practical, evidence-informed recommendations is sent securely to the referring GP for consideration and follow-up.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">5</div>
+            <h3>Ongoing support</h3>
+            <p>We are available to clarify recommendations, assist with patient education and support follow-up medication reviews where required.</p>
+          </div>
         </div>
       </div>
-    </footer>
+    </section>
 
-  </div>
+    <!-- For GPs -->
+    <section id="for-gps" class="section">
+      <div class="wrap two-col">
+        <div>
+          <div class="section-head" style="margin-bottom: 24px;">
+            <div class="eyebrow">For General Practitioners</div>
+            <h2>Designed for busy primary care teams.</h2>
+            <p class="lede">Medication Review complements your work in the consulting room, providing detailed medication assessments you can rely on when managing complex patients.</p>
+          </div>
+          <div class="card-grid">
+            <div class="card">
+              <h3>Simple referral options</h3>
+              <p>Refer directly via <strong>HealthLink ID: medrview</strong>, secure email or fax. Our team takes care of contacting the patient and arranging the review.</p>
+            </div>
+            <div class="card">
+              <h3>Clear clinical recommendations</h3>
+              <p>Reports are concise, actionable and structured for rapid review – including priority issues, suggested changes and patient education needs.</p>
+            </div>
+            <div class="card">
+              <h3>Focus on safety &amp; quality use of medicines</h3>
+              <p>Particular attention is given to high-risk medicines, polypharmacy, recent hospital discharge and potential drug–drug interactions.</p>
+            </div>
+            <div class="card">
+              <h3>Collaborative communication</h3>
+              <p>We’re available to discuss complex cases and ensure recommendations align with your treatment goals and the patient’s preferences.</p>
+            </div>
+          </div>
+        </div>
+        <figure class="photo">
+          <img src="assets/gp-reviewing-report.jpg" alt="Pharmacist reviewing a patient's medicines with them at home" width="1600" height="854" loading="lazy" decoding="async" />
+          <figcaption><strong>GP-centred workflow</strong>Less time chasing details, more time for clinical decisions.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- For pharmacists -->
+    <section id="for-pharmacists" class="section alt">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">For Pharmacists</div>
+          <h2>Working together to optimise medicines.</h2>
+          <p class="lede">Medication Review is pharmacist-led. We value close collaboration with community pharmacies and accredited pharmacists to support safe and effective medicine use for shared patients.</p>
+        </div>
+
+        <div class="tab-bar" role="tablist" aria-label="Pharmacist options">
+          <button class="tab-btn pharmacist-tab active" type="button" data-tab="join" role="tab" aria-selected="true">Join our team &amp; enquiries</button>
+          <button class="tab-btn pharmacist-tab" type="button" data-tab="overview" role="tab" aria-selected="false">Service overview</button>
+        </div>
+
+        <div class="tab-panel pharmacist-tab-panel active" data-tab-panel="join" role="tabpanel" aria-hidden="false">
+          <div class="two-col">
+            <div>
+              <h3 style="font-size: 20px; color: var(--navy); margin-bottom: 8px;">Join our pharmacist team</h3>
+              <p style="color: var(--muted); margin-bottom: 8px;">We partner with accredited pharmacists who are passionate about medication safety, clear communication and patient-centred care.</p>
+              <ul class="check-list">
+                <li>Work with GP practices on complex, high-risk patients</li>
+                <li>Flexible workload and referral-based reviews</li>
+                <li>Support from an organised, clinically focused HMR service</li>
+                <li>Opportunities for ongoing collaboration and feedback</li>
+              </ul>
+              <p style="color: var(--muted);">To express interest in joining the team, you can send your CV and accreditation details to <strong>hmr@mymedicationreview.com.au</strong> or use the enquiry form below and we will contact you.</p>
+              <div class="stack-actions">
+                <a href="mailto:hmr@mymedicationreview.com.au" class="btn btn-green">Email us to join</a>
+                <a href="#referral" class="btn btn-outline">Pharmacist enquiry form</a>
+              </div>
+            </div>
+            <figure class="photo">
+              <img src="assets/pharmacist-reviewing-chart.jpg" alt="Accredited pharmacist checking a patient's medication list with them at home" width="1600" height="882" loading="lazy" decoding="async" />
+              <figcaption><strong>Join our team</strong>Collaborative, patient-centred HMR practice.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="tab-panel pharmacist-tab-panel" data-tab-panel="overview" role="tabpanel" aria-hidden="true">
+          <div class="two-col flip">
+            <figure class="photo">
+              <img src="assets/video-poster.jpg" alt="Patient at home holding a medicine bottle" width="1280" height="690" loading="lazy" decoding="async" />
+              <figcaption><strong>Because each pill should have a purpose.</strong>Partnering with pharmacists to optimise every regimen.</figcaption>
+            </figure>
+            <div class="card-grid">
+              <div class="card">
+                <h3>Respecting existing pharmacy relationships</h3>
+                <p>We encourage patients to nominate their usual pharmacy and ensure medication lists and plans can be shared back for dose administration aids, counselling and follow-up.</p>
+              </div>
+              <div class="card">
+                <h3>Accredited pharmacist involvement</h3>
+                <p>HMRs are conducted by accredited pharmacists with training in medication management, in line with current program rules and professional standards.</p>
+              </div>
+              <div class="card">
+                <h3>Practical recommendations</h3>
+                <p>Reports highlight adherence solutions, device training needs and opportunities to simplify regimens that can be supported by the patient’s regular pharmacy.</p>
+              </div>
+              <div class="card">
+                <h3>Easy communication</h3>
+                <p>Pharmacists can contact us with queries about shared patients, clarification of recommendations or to coordinate follow-up.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- For patients -->
+    <section id="for-patients" class="section">
+      <div class="wrap two-col flip">
+        <figure class="photo">
+          <img src="assets/patient-medications-organised.jpg" alt="Pharmacist explaining a blister pack of medicines to an older patient at home" width="1600" height="678" loading="lazy" decoding="async" />
+          <figcaption><strong>Patients &amp; carers feel supported</strong>Time to ask questions in a calm, familiar environment.</figcaption>
+        </figure>
+        <div>
+          <div class="section-head" style="margin-bottom: 24px;">
+            <div class="eyebrow">For patients &amp; carers</div>
+            <h2>A calm conversation about medicines, at home.</h2>
+            <p class="lede">A Home Medicines Review is a chance to sit down with a pharmacist, away from the pharmacy counter, and talk through every medicine in detail.</p>
+          </div>
+          <div class="card-grid">
+            <div class="card">
+              <h3>We come to you</h3>
+              <p>Reviews are conducted in your home at a time that suits you, your family or your carer.</p>
+            </div>
+            <div class="card">
+              <h3>Plain-language explanations</h3>
+              <p>We explain what each medicine is for, how to take it correctly and what side effects to watch for – in terms that make sense.</p>
+            </div>
+            <div class="card">
+              <h3>Up-to-date medication list</h3>
+              <p>You receive a clear list of your current medicines that can be shared with your GP, specialists, hospital team and family.</p>
+            </div>
+            <div class="card">
+              <h3>Support for carers</h3>
+              <p>Carers are welcome to be present, ask questions and help design medication routines that actually work day to day.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Eligibility -->
+    <section id="eligibility" class="section alt">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Eligibility &amp; is this right for me?</div>
+          <h2>Who can have a Home Medicines Review?</h2>
+          <p class="lede">Your GP decides if a Home Medicines Review is clinically appropriate. In general, it’s available for people living at home who have a Medicare or DVA card and may be at risk of problems with their medicines.</p>
+        </div>
+        <div class="tiles">
+          <div class="tile">
+            <h3>Basic eligibility</h3>
+            <ul>
+              <li>You have a current Medicare or DVA card.</li>
+              <li>You live in your own home or a community setting (not as a permanent resident in residential aged care).</li>
+              <li>Your GP believes you are at risk of, or already experiencing, medication-related problems.</li>
+              <li>There is an identifiable clinical need for a Home Medicines Review.</li>
+            </ul>
+          </div>
+          <div class="tile">
+            <h3>Common reasons your GP may suggest an HMR</h3>
+            <ul>
+              <li>You take several regular medicines, especially five or more.</li>
+              <li>You see more than one doctor or get medicines from different places.</li>
+              <li>You’ve recently started new medicines or had your doses changed.</li>
+              <li>You’ve recently been in hospital or to the emergency department.</li>
+              <li>You feel unwell after taking medicines or are worried about side effects.</li>
+              <li>You sometimes miss doses or find your schedule hard to manage.</li>
+            </ul>
+          </div>
+          <div class="tile">
+            <h3>Who should you talk to?</h3>
+            <ul>
+              <li>Start with your GP or practice nurse – they decide if an HMR is right for you.</li>
+              <li>You can bring a family member or carer to your GP appointment and the home visit.</li>
+              <li>If you look after someone else, ask their GP whether an HMR could help them.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="hint">Only a GP can write a referral for a Home Medicines Review (Medicare item 900). They’ll explain how the service works and any costs related to the GP consultation.</p>
+      </div>
+    </section>
+
+    <!-- Referral & enquiry form -->
+    <section id="referral" class="section">
+      <div class="wrap referral-grid">
+        <div class="info-card">
+          <div class="eyebrow">Referral options</div>
+          <h2 style="font-size: 20px;">Send an HMR referral to Medication Review</h2>
+          <p style="color: var(--muted); font-size: 15px;">GPs and practice nurses can refer via their preferred secure channel. Please include a current medication list, relevant history and contact details for the patient or carer.</p>
+          <ul class="kv">
+            <li><span class="k">Email</span><span class="v"><a href="mailto:hmr@mymedicationreview.com.au">hmr@mymedicationreview.com.au</a></span></li>
+            <li><span class="k">Fax</span><span class="v">03 9022 7830</span></li>
+            <li><span class="k">HealthLink</span><span class="v">ID: medrview</span></li>
+            <li><span class="k">Phone (enquiries)</span><span class="v">03 4250 9553</span></li>
+            <li><span class="k">Website</span><span class="v"><a href="https://www.mymedicationreview.com.au">www.mymedicationreview.com.au</a></span></li>
+          </ul>
+          <a href="assets/medication-review-contact.vcf" class="btn btn-outline" download>Download vCard (add to contacts)</a>
+          <p class="note"><strong>Tip:</strong> Practices can save these details into their address book or clinical software to make future referrals faster.</p>
+        </div>
+
+        <form class="form-card" id="enquiry-form">
+          <div class="eyebrow">Quick enquiry form</div>
+          <h3>Ask a question or request a call back</h3>
+          <p>Use this form for general questions about the service. To send clinical referrals, please continue to use email, fax or HealthLink.</p>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="gp-name">Your name</label>
+              <input id="gp-name" type="text" name="gp-name" placeholder="Dr Jane Smith" />
+            </div>
+            <div class="form-group">
+              <label for="practice">Practice / organisation</label>
+              <input id="practice" type="text" name="practice" placeholder="Example Medical Centre" />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input id="email" type="email" name="email" placeholder="you@example.com" />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone</label>
+              <input id="phone" type="tel" name="phone" placeholder="Mobile or practice phone" />
+            </div>
+            <div class="form-group full">
+              <label for="message">How can we help?</label>
+              <textarea id="message" name="message" placeholder="Briefly describe your enquiry or request."></textarea>
+            </div>
+          </div>
+          <div class="form-foot">
+            <button type="submit" class="btn btn-green">Submit enquiry</button>
+            <span>Submitting this form does not send a clinical referral. Please do not include urgent or emergency information.</span>
+          </div>
+          <div class="form-thankyou" id="form-thankyou" role="status"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section id="faq" class="section alt">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">FAQs</div>
+          <h2>Common questions about Home Medicines Review</h2>
+          <p class="lede">If you have a question that isn’t answered here, contact Medication Review and we’ll be happy to provide more detail.</p>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>What is a Home Medicines Review (HMR)?</h3>
+            <p>A Home Medicines Review is a structured, GP-initiated service where an accredited pharmacist reviews a patient’s medicines at home, then provides a written report and recommendations back to the GP.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Am I eligible for a Home Medicines Review?</h3>
+            <p>Your GP decides if a Home Medicines Review is clinically appropriate. In general, it is for people living at home who have a current Medicare or DVA card and may be at risk of medicine-related problems — for example, people taking five or more regular medicines, people who have recently been in hospital, or people who find their medicine schedule hard to manage. People living permanently in residential aged care are not eligible for this service.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Who can refer a patient for a Home Medicines Review?</h3>
+            <p>Only a GP can write a referral for a Home Medicines Review (Medicare item 900). The GP or practice nurse sends the referral, current medication list and relevant history to Medication Review by email, fax or HealthLink (ID: medrview). Patients cannot refer themselves — ask your GP whether an HMR is right for you.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What happens during the home visit?</h3>
+            <p>The accredited pharmacist visits at a time that suits the patient, family or carer, and reviews all medicines — prescribed, over-the-counter and complementary. The pharmacist talks through adherence, side effects, devices and lifestyle factors, and explains what each medicine is for in plain language. Carers are welcome to be present and ask questions.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What should I have ready for the review?</h3>
+            <p>It helps to have all of your medicines together in one place, including prescribed medicines, over-the-counter medicines, vitamins and complementary medicines, as well as an up-to-date medication list if you have one. Write down any questions you have about your medicines. A family member or carer is welcome to sit in on the visit.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What happens after the review?</h3>
+            <p>The pharmacist sends a structured written report with practical, evidence-informed recommendations securely to the referring GP, who considers the recommendations and follows up with the patient. Medication Review is available to clarify recommendations, help with patient education, and support follow-up medication reviews where required.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Is there a cost to the patient?</h3>
+            <p>The pharmacist’s review itself is generally funded for eligible patients under existing government programs. GP consultation fees are determined by each practice. Patients should confirm any potential costs with their GP clinic.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How soon after referral will the review occur?</h3>
+            <p>Timeframes depend on patient availability and location, but we aim to make first contact promptly after receiving a referral and to complete the review as soon as practical for the patient and GP.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Which areas do you cover?</h3>
+            <p>Medication Review provides services across selected regions in Australia. Coverage depends on location and availability. Practices can contact us for current service areas.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Is my information kept private?</h3>
+            <p>Your medication information is shared securely with your referring GP as part of the review, and the written report goes back to your GP for follow-up. If you have questions about how your information is handled, contact Medication Review directly and we will be happy to explain.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / contact -->
+    <section id="about" class="section">
+      <div class="wrap two-col">
+        <div>
+          <div class="eyebrow">Medication Review · Because each pill should have a purpose.</div>
+          <h2 style="font-size: 28px; color: var(--navy); margin-bottom: 10px;">Professional, patient-centred medication reviews.</h2>
+          <p style="color: var(--muted); margin-bottom: 8px;">Medication Review is dedicated to improving the safe and effective use of medicines in the community. We partner with general practices, specialists, community pharmacies, patients and carers to deliver high-quality Home Medicines Reviews.</p>
+          <ul class="about-list">
+            <li>Accredited pharmacists with a focus on complex care</li>
+            <li>Clear, structured reports for GPs and primary care teams</li>
+            <li>Respectful, patient-centred consultations in the patient’s home</li>
+            <li>Support for carers and families navigating complex regimens</li>
+          </ul>
+          <p style="margin-top: 12px; font-size: 15px; color: var(--muted);">For more information or to discuss how Medication Review can support your practice, contact us via phone, email or the enquiry form above.</p>
+        </div>
+        <div class="info-card" id="contact">
+          <h2>Contact details</h2>
+          <p>We welcome enquiries from GPs, nurses, pharmacists, allied health professionals, patients and carers.</p>
+          <ul class="kv">
+            <li><span class="k">Website</span><span class="v"><a href="https://www.mymedicationreview.com.au">www.mymedicationreview.com.au</a></span></li>
+            <li><span class="k">Phone</span><span class="v">03 4250 9553</span></li>
+            <li><span class="k">Fax</span><span class="v">03 9022 7830</span></li>
+            <li><span class="k">Email</span><span class="v"><a href="mailto:hmr@mymedicationreview.com.au">hmr@mymedicationreview.com.au</a></span></li>
+            <li><span class="k">HealthLink</span><span class="v">ID: medrview</span></li>
+            <li><span class="k">ABN</span><span class="v">428 204 018 61</span></li>
+          </ul>
+          <p class="note"><strong>GPs:</strong> Please continue to send formal referrals via email, fax or HealthLink as per your normal workflow.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-cols">
+        <div>
+          <h3>Medication Review</h3>
+          <p>Independent Home Medicines Review service partnering with Australian general practices to improve the safe and effective use of medicines at home.</p>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li>Phone: 03 4250 9553</li>
+            <li>Fax: 03 9022 7830</li>
+            <li>Email: <a href="mailto:hmr@mymedicationreview.com.au">hmr@mymedicationreview.com.au</a></li>
+            <li>HealthLink ID: medrview</li>
+            <li>Website: <a href="https://www.mymedicationreview.com.au">www.mymedicationreview.com.au</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Service</h4>
+          <ul>
+            <li><a href="#how-it-works">How it works</a></li>
+            <li><a href="#for-gps">For GPs</a></li>
+            <li><a href="#for-pharmacists">For pharmacists</a></li>
+            <li><a href="#for-patients">For patients</a></li>
+            <li><a href="#eligibility">Eligibility</a></li>
+            <li><a href="#referral">Referral details</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span>© <span id="year"></span> Medication Review. ABN 428 204 018 61.</span>
+        <span>This website provides general information only and is not a substitute for individual medical advice.</span>
+      </div>
+    </div>
+  </footer>
 
   <script>
     // Mobile nav toggle
     const navToggle = document.querySelector(".nav-toggle");
     const navLinks = document.getElementById("primary-nav");
-
     if (navToggle && navLinks) {
       navToggle.addEventListener("click", () => {
         const expanded = navToggle.getAttribute("aria-expanded") === "true";
         navToggle.setAttribute("aria-expanded", String(!expanded));
         navLinks.classList.toggle("open");
       });
-
       navLinks.querySelectorAll("a").forEach((link) => {
         link.addEventListener("click", () => {
           navToggle.setAttribute("aria-expanded", "false");
@@ -1937,51 +984,32 @@
 
     // Footer year
     const yearEl = document.getElementById("year");
-    if (yearEl) {
-      yearEl.textContent = new Date().getFullYear();
-    }
+    if (yearEl) { yearEl.textContent = new Date().getFullYear(); }
 
     // Enquiry form – submit via AJAX (no Outlook, no redirect)
     const enquiryForm = document.getElementById("enquiry-form");
     if (enquiryForm) {
       enquiryForm.addEventListener("submit", async function (event) {
-        event.preventDefault(); // stop normal form submit / redirect
-
+        event.preventDefault();
         const formData = new FormData(enquiryForm);
         const name = formData.get("gp-name") || "";
         const practice = formData.get("practice") || "";
         const email = formData.get("email") || "";
         const phone = formData.get("phone") || "";
         const message = formData.get("message") || "";
-
-        // Reuse or create the thank-you area
-        let feedback = enquiryForm.querySelector(".form-thankyou");
-        if (!feedback) {
-          feedback = document.createElement("div");
-          feedback.className = "form-thankyou";
-          enquiryForm.appendChild(feedback);
-        }
-
+        const feedback = document.getElementById("form-thankyou");
+        feedback.classList.add("show");
         feedback.textContent = "Sending your enquiry…";
-
         const payload = new URLSearchParams({
           _subject: "Website enquiry - Medication Review",
-          name,
-          practice,
-          email,
-          phone,
-          message
+          name, practice, email, phone, message
         });
-
         try {
           const response = await fetch("https://formsubmit.co/ajax/hmr@mymedicationreview.com.au", {
             method: "POST",
-            headers: {
-              "Accept": "application/json"
-            },
+            headers: { "Accept": "application/json" },
             body: payload
           });
-
           if (response.ok) {
             feedback.textContent = "Thank you for your enquiry. We’ve received it and will get back to you soon.";
             enquiryForm.reset();
@@ -1997,43 +1025,23 @@
     // Pharmacist tabs
     const pharmacistTabs = document.querySelectorAll(".pharmacist-tab");
     const pharmacistPanels = document.querySelectorAll(".pharmacist-tab-panel");
-
     if (pharmacistTabs.length && pharmacistPanels.length) {
       pharmacistTabs.forEach((tab) => {
         tab.addEventListener("click", () => {
           const target = tab.getAttribute("data-tab");
-
-          pharmacistTabs.forEach((t) => {
-            t.classList.remove("active");
-            t.setAttribute("aria-selected", "false");
-          });
-
-          pharmacistPanels.forEach((panel) => {
-            panel.classList.remove("active");
-            panel.setAttribute("aria-hidden", "true");
-          });
-
+          pharmacistTabs.forEach((t) => { t.classList.remove("active"); t.setAttribute("aria-selected", "false"); });
+          pharmacistPanels.forEach((panel) => { panel.classList.remove("active"); panel.setAttribute("aria-hidden", "true"); });
           tab.classList.add("active");
           tab.setAttribute("aria-selected", "true");
-          const activePanel = document.querySelector(
-            `.pharmacist-tab-panel[data-tab-panel="${target}"]`
-          );
-          if (activePanel) {
-            activePanel.classList.add("active");
-            activePanel.setAttribute("aria-hidden", "false");
-          }
+          const activePanel = document.querySelector(`.pharmacist-tab-panel[data-tab-panel="${target}"]`);
+          if (activePanel) { activePanel.classList.add("active"); activePanel.setAttribute("aria-hidden", "false"); }
         });
       });
     }
 
     // Always go to top of page on reload / first load
-    if ('scrollRestoration' in history) {
-      history.scrollRestoration = 'manual';
-    }
-
-    window.addEventListener('load', () => {
-      window.scrollTo(0, 0);
-    });
+    if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
+    window.addEventListener('load', () => { window.scrollTo(0, 0); });
   </script>
 </body>
 </html>
